@@ -12,17 +12,14 @@ st.set_page_config(
     layout="wide"
 )
 
-
 from model import (
-    detect_resume_mistakes,
-    calculate_ats_score,
     load_data,
     preprocess_data,
     train_model,
     evaluate_model,
-    log_model_mlflow,
-    extract_features_from_text
+    calculate_ats_score
 )
+
 
 # -------------------------------------------------
 # MODEL TRAINING + LOADING
