@@ -1,8 +1,6 @@
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, recall_score
-import mlflow
-import mlflow.sklearn
 import pandas as pd
 from textblob import TextBlob
 import re
@@ -37,23 +35,6 @@ def evaluate_model(model, X_test, y_test):
     rec = recall_score(y_test, y_pred)
     return acc, prec, rec
 
-def log_model_mlflow(model, acc, prec, rec):
-    mlflow.set_experiment("Resume Skill Gap Analyzer")
-    with mlflow.start_run():
-        mlflow.log_param("model_type", "LogisticRegression")
-        mlflow.log_metric("accuracy", acc)
-        mlflow.log_metric("precision", prec)
-        mlflow.log_metric("recall", rec)
-        mlflow.sklearn.log_model(model, "skill_gap_model")
-
-
-from model import load_data, preprocess_data, train_model, evaluate_model, log_model_mlflow
-
-resume_df, labels_df = load_data()
-X_train, X_test, y_train, y_test = preprocess_data(resume_df, labels_df)
-model = train_model(X_train, y_train)
-acc, prec, rec = evaluate_model(model, X_test, y_test)
-log_model_mlflow(model, acc, prec, rec)
 
 def calculate_ats_score(resume_text, job_keywords):
     resume_text = clean_text(resume_text)
