@@ -2,9 +2,9 @@ import streamlit as st
 import pandas as pd
 import mlflow
 import mlflow.sklearn
-
 from PyPDF2 import PdfReader
 import docx
+
 
 from model import (
     detect_resume_mistakes,

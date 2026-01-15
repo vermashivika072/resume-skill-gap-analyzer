@@ -1,7 +1,10 @@
+streamlit
 pandas
 numpy
 scikit-learn
 mlflow
-streamlit
-matplotlib
-seaborn
+textblob
+PyPDF2
+python-docx
+nltk
+
