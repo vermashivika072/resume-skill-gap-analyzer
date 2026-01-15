@@ -1,0 +1,22 @@
+artifact_path: file:///c:/Users/verma/OneDrive/Desktop/Resume Skill Gap Analyzer/mlruns/1/models/m-c5f5154a99ff436994e95c277c815b50/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+mlflow_version: 3.8.1
+model_id: m-c5f5154a99ff436994e95c277c815b50
+model_size_bytes: 979
+model_uuid: m-c5f5154a99ff436994e95c277c815b50
+prompts: null
+run_id: 48143cc8521f48ed9d0fbdaa03dc9eb0
+utc_time_created: '2026-01-15 17:48:17.997104'

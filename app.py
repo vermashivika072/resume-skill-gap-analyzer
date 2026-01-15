@@ -6,6 +6,13 @@ from PyPDF2 import PdfReader
 import docx
 
 
+st.set_page_config(
+    page_title="Resume Skill Gap Analyzer",
+    page_icon="📄",
+    layout="wide"
+)
+
+
 from model import (
     detect_resume_mistakes,
     calculate_ats_score,
@@ -36,8 +43,24 @@ model = mlflow.sklearn.load_model(model_uri)
 st.set_page_config(page_title="Resume Skill Gap Analyzer", layout="centered")
 
 st.title("📄 Resume Skill Gap Analyzer")
+with st.sidebar:
+    st.header("📂 Upload Resume")
+    uploaded_file = st.file_uploader(
+        "Upload PDF or DOCX",
+        type=["pdf", "docx"]
+    )
 
-st.write("### Upload your resume to get Skill Gap, ATS Score & Prediction")
+    st.markdown("---")
+    st.info("AI-powered Resume Analyzer")
+st.markdown("""
+<style>
+.main {
+    background-color: #0e1117;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
 
 # -------------------------------------------------
 # FILE UPLOADER
@@ -99,17 +122,35 @@ with tab1:
 
     candidate_skills = resume_features.iloc[0].to_dict()
 
+    # ✅ DEFINE BOTH LISTS
+    matched_skills = [
+        skill for skill in job_skills
+        if candidate_skills.get(skill, 0) >= job_skills[skill]
+    ]
+
     missing_skills = [
         skill for skill in job_skills
         if candidate_skills.get(skill, 0) < job_skills[skill]
     ]
 
-    if missing_skills:
-        st.warning("❌ Missing Skills:")
-        for skill in missing_skills:
-            st.write(f"- {skill.replace('_', ' ').title()}")
-    else:
-        st.success("🎯 No Skill Gap Found")
+    # ✅ COLUMNS INSIDE TAB
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.success("Matched Skills")
+        if matched_skills:
+            for s in matched_skills:
+                st.write("✅", s.replace("_", " ").title())
+        else:
+            st.write("No matched skills")
+
+    with col2:
+        st.error("Missing Skills")
+        if missing_skills:
+            for s in missing_skills:
+                st.write("❌", s.replace("_", " ").title())
+        else:
+            st.write("🎯 No Skill Gap Found")
 
 # -------------------------------------------------
 # TAB 2: RESUME MISTAKES
@@ -155,3 +196,12 @@ with tab3:
     else:
         st.error("❌ Low ATS Score – Resume needs optimization")
 
+    with st.spinner("Analyzing resume..."):
+             ats_score = calculate_ats_score(resume_text, job_skills)
+
+
+    st.download_button(
+             label="📥 Download ATS Report",
+             data=resume_text,
+             file_name="resume_analysis.txt"
+    )
